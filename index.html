@@ -1,13 +1,531 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joseph Aberde — Portfolio</title>
+  <style>
+    /* =========================================
+       1. FORMAL PALETTE & TOKENS
+       ========================================= */
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-accent-soft: #eef2f7;
+      --text-main: #18222f;
+      --text-muted: #4b5a6b;
+      --navy: #16325b;
+      --navy-dark: #0f2341;
+      --green: #1f5c3a;
+      --maroon: #6e1f28;
+      --border: #d8e0ea;
+      --radius: 6px;s
+      --shadow: 0 4px 14px rgba(24, 34, 47, 0.06);
+      --font-serif: "Georgia", "Times New Roman", serif;
+      --font-sans: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================
+       2. TOP BAR & NAVIGATION
+       ========================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--navy);
+      border-bottom-color: var(--navy);
+    }
+
+    /* =========================================
+       3. HERO / PROFILE HEADER WITH PHOTO
+       ========================================= */
+    .hero {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 0 40px;
+    }
+
+    .hero-layout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      color: var(--navy);
+      font-size: 2.2rem;
+      margin-bottom: 6px;
+    }
+
+    .role-line {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .dept-line {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .photo-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .profile-photo {
+      width: 132px;
+      height: 132px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--navy);
+      background-color: var(--bg-accent-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .photo-upload-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      background-color: var(--bg-accent-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .photo-upload-label:hover {
+      background-color: #e2e8f0;
+    }
+
+    .bio-box {
+      background-color: var(--bg-accent-soft);
+      border-left: 4px solid var(--navy);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      color: var(--text-main);
+    }
+
+    .bio-box p + p {
+      margin-top: 6px;
+    }
+
+    /* =========================================
+       4. SECTIONS & CARDS
+       ========================================= */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skills-heading {
+      color: var(--green);
+    }
+
+    .goals-heading {
+      color: var(--maroon);
+    }
+
+    /* Filter Buttons */
+    .filter-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .skill-name {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .skill-type {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .bar-bg {
+      height: 7px;
+      background-color: var(--bg-accent-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background-color: var(--green);
+      border-radius: 999px;
+    }
+
+    /* Goals List */
+    .goals-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .goal-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--maroon);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .goal-text {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .goal-item.completed .goal-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .goal-btn {
+      border: 1px solid var(--border);
+      background-color: var(--bg-accent-soft);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .goal-item.completed .goal-btn {
+      background-color: #e6f4ea;
+      border-color: #b7dfc2;
+      color: var(--green);
+    }
+
+    footer {
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 680px) {
+      .hero-layout {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+      }
+
+      .goal-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
 </head>
 <body>
-    
-<h1> This is my first Web page publish test</h1>
 
+  <header>
+    <div class="container nav-wrap">
+      <a href="#profile" class="brand">Joseph Aberde</a>
+      <nav aria-label="Primary navigation">
+        <a href="#profile" class="active">Profile</a>
+        <a href="#skills">My Skills</a>
+        <a href="#goals">My Life Goals</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="profile">
+      <div class="container">
+        <div class="hero-layout">
+          <div>
+            <h1>Joseph Aberde</h1>
+            <p class="role-line">Administrative Officer</p>
+            <p class="dept-line">IT Department</p>
+          </div>
+
+          <div class="photo-column">
+            <img
+              src="profile.jpg"
+              alt="Joseph Aberde profile photo"
+              class="profile-photo"
+              id="profilePhoto"
+            />
+            <label for="photoInput" class="photo-upload-label">Change Photo</label>
+            <input type="file" id="photoInput" accept="image/*" hidden />
+          </div>
+        </div>
+
+        <div class="bio-box">
+          <p>I am a government employee.</p>
+          <p>I am learning HTML and CSS.</p>
+          <p>I want to build my own portfolio website.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title skills-heading">My Skills</h2>
+
+        <div class="filter-controls" role="group" aria-label="Filter skills">
+          <button type="button" class="filter-btn active" data-category="all">All</button>
+          <button type="button" class="filter-btn" data-category="office">Office &amp; Computing</button>
+          <button type="button" class="filter-btn" data-category="web">Web Development</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <section id="goals">
+      <div class="container">
+        <h2 class="section-title goals-heading">My Life Goals</h2>
+
+        <div class="goals-list">
+          <div class="goal-item">
+            <span class="goal-text">I want to learn HTML and CSS.</span>
+            <button type="button" class="goal-btn">In Progress</button>
+          </div>
+          <div class="goal-item">
+            <span class="goal-text">I want to improve my skills.</span>
+            <button type="button" class="goal-btn">In Progress</button>
+          </div>
+          <div class="goal-item">
+            <span class="goal-text">I want to build a professional portfolio website that shows my abilities in web development.</span>
+            <button type="button" class="goal-btn">In Progress</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Joseph Aberde &middot; Administrative Officer, IT Department
+    </div>
+  </footer>
+
+  <script>
+    // =========================================
+    // 1. PROFILE PHOTO FALLBACK & PREVIEW
+    // =========================================
+    const profilePhoto = document.getElementById("profilePhoto");
+    const photoInput = document.getElementById("photoInput");
+
+    // Clean monogram fallback if profile.jpg is not in the folder yet
+    const fallbackAvatar =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132" viewBox="0 0 132 132">
+          <rect width="132" height="132" fill="#16325b"/>
+          <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+                fill="#ffffff" font-family="Georgia, serif" font-size="44" font-weight="bold">JA</text>
+        </svg>`
+      );
+
+    profilePhoto.addEventListener("error", () => {
+      profilePhoto.src = fallbackAvatar;
+    });
+
+    photoInput.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        profilePhoto.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // =========================================
+    // 2. SKILLS DATA & CATEGORY FILTER
+    // =========================================
+    const skillsData = [
+      { name: "Microsoft Word", category: "office", label: "Office & Computing", level: 85 },
+      { name: "Microsoft Excel", category: "office", label: "Office & Computing", level: 80 },
+      { name: "Basic Computer Knowledge", category: "office", label: "Office & Computing", level: 85 },
+      { name: "HTML & CSS Fundamentals", category: "web", label: "Web Development", level: 45 }
+    ];
+
+    const skillsGrid = document.getElementById("skillsGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function renderSkills(filter = "all") {
+      skillsGrid.innerHTML = "";
+      const items = filter === "all"
+        ? skillsData
+        : skillsData.filter((item) => item.category === filter);
+
+      items.forEach((skill) => {
+        const card = document.createElement("article");
+        card.className = "skill-card";
+        card.innerHTML = `
+          <div class="skill-name">${skill.name}</div>
+          <div class="skill-type">${skill.label}</div>
+          <div class="bar-bg">
+            <div class="bar-fill" style="width: ${skill.level}%;"></div>
+          </div>
+        `;
+        skillsGrid.appendChild(card);
+      });
+    }
+
+    renderSkills();
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderSkills(btn.dataset.category);
+      });
+    });
+
+    // =========================================
+    // 3. GOAL STATUS TOGGLE
+    // =========================================
+    document.querySelectorAll(".goal-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".goal-item");
+        const done = item.classList.toggle("completed");
+        button.textContent = done ? "Achieved" : "In Progress";
+      });
+    });
+
+    // =========================================
+    // 4. ACTIVE NAV LINK ON SCROLL
+    // =========================================
+    const sections = document.querySelectorAll("main section[id]");
+    const navLinks = document.querySelectorAll("header nav a");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            navLinks.forEach((link) => {
+              link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+            });
+          }
+        });
+      },
+      { rootMargin: "-25% 0px -65% 0px" }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  </script>
 </body>
 </html>
