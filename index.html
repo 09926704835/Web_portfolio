@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joseph Aberde — Portfolio</title>
+  <title>Mj Guanco— Personnel Dossier</title>
   <style>
     /* =========================================
-       1. FORMAL PALETTE & TOKENS
+       1. TACTICAL PALETTE & TOKENS
        ========================================= */
     :root {
-      --bg-page: #f4f6f9;
-      --bg-card: #ffffff;
-      --bg-accent-soft: #eef2f7;
-      --text-main: #18222f;
-      --text-muted: #4b5a6b;
-      --navy: #16325b;
-      --navy-dark: #0f2341;
-      --green: #1f5c3a;
-      --maroon: #6e1f28;
-      --border: #d8e0ea;
-      --radius: 6px;s
-      --shadow: 0 4px 14px rgba(24, 34, 47, 0.06);
-      --font-serif: "Georgia", "Times New Roman", serif;
+      --bg-page: #0f1411;
+      --bg-card: #171e19;
+      --bg-card-alt: #1e2721;
+      --text-main: #eef2ee;
+      --text-muted: #9aa89e;
+      --od-green: #3b5239;
+      --od-green-bright: #53754f;
+      --brass: #c5a059;
+      --brass-soft: rgba(197, 160, 89, 0.14);
+      --crimson: #8f2d36;
+      --border: #2b382f;
+      --radius: 6px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --font-mono: "Consolas", "Courier New", monospace;
       --font-sans: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
@@ -30,6 +31,7 @@
       margin: 0;
       padding: 0;
     }
+
     html {
       scroll-behavior: smooth;
     }
@@ -37,24 +39,27 @@
     body {
       font-family: var(--font-sans);
       background-color: var(--bg-page);
+      background-image: radial-gradient(rgba(197, 160, 89, 0.05) 1px, transparent 0);
+      background-size: 24px 24px;
       color: var(--text-main);
       line-height: 1.65;
     }
 
     .container {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
     /* =========================================
-       2. TOP BAR & NAVIGATION
+       2. COMMAND TOP BAR & NAVIGATION
        ========================================= */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: var(--bg-card);
+      background-color: rgba(15, 20, 17, 0.92);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -62,46 +67,70 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 60px;
+      min-height: 62px;
       gap: 16px;
     }
 
     .brand {
-      font-family: var(--font-serif);
+      font-family: var(--font-mono);
       font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--navy);
+      font-size: 0.98rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass);
       text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--text-muted);
+      font-weight: 400;
     }
 
     nav {
       display: flex;
-      gap: 20px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
     nav a {
       text-decoration: none;
       color: var(--text-muted);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 4px 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 0;
       border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
     }
 
     nav a:hover,
     nav a.active {
-      color: var(--navy);
-      border-bottom-color: var(--navy);
+      color: var(--text-main);
+      border-bottom-color: var(--brass);
     }
 
     /* =========================================
-       3. HERO / PROFILE HEADER WITH PHOTO
+       3. DOSSIER HERO / PERSONNEL HEADER
        ========================================= */
     .hero {
-      background-color: var(--bg-card);
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-page) 100%);
       border-bottom: 1px solid var(--border);
       padding: 48px 0 40px;
+    }
+
+    .status-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass);
+      background-color: var(--brass-soft);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
     }
 
     .hero-layout {
@@ -109,27 +138,32 @@
       align-items: center;
       justify-content: space-between;
       gap: 28px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     h1 {
-      font-family: var(--font-serif);
-      color: var(--navy);
-      font-size: 2.2rem;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      font-size: 2.15rem;
       margin-bottom: 6px;
     }
 
     .role-line {
-      font-size: 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
       font-weight: 700;
-      color: var(--text-main);
+      color: var(--brass);
       margin-bottom: 2px;
     }
 
     .dept-line {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--green);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
     }
 
     .photo-column {
@@ -141,20 +175,22 @@
     }
 
     .profile-photo {
-      width: 132px;
-      height: 132px;
+      width: 134px;
+      height: 134px;
       object-fit: cover;
       border-radius: 50%;
-      border: 3px solid var(--navy);
-      background-color: var(--bg-accent-soft);
+      border: 3px solid var(--brass);
+      background-color: var(--bg-card-alt);
       box-shadow: var(--shadow);
     }
 
     .photo-upload-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--navy);
-      background-color: var(--bg-accent-soft);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-main);
+      background-color: var(--bg-card-alt);
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: var(--radius);
@@ -162,14 +198,21 @@
     }
 
     .photo-upload-label:hover {
-      background-color: #e2e8f0;
+      border-color: var(--brass);
+      color: var(--brass);
     }
 
     .bio-box {
-      background-color: var(--bg-accent-soft);
-      border-left: 4px solid var(--navy);
-      padding: 16px 20px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brass);
+      padding: 18px 22px;
       border-radius: 0 var(--radius) var(--radius) 0;
+      box-shadow: var(--shadow);
+    }
+
+    .bio-box p {
+      font-size: 0.96rem;
       color: var(--text-main);
     }
 
@@ -177,55 +220,72 @@
       margin-top: 6px;
     }
 
+    .bio-box p::before {
+      content: "▸ ";
+      color: var(--brass);
+      font-family: var(--font-mono);
+    }
+
     /* =========================================
-       4. SECTIONS & CARDS
+       4. SECTIONS, CAPABILITIES & OBJECTIVES
        ========================================= */
     section {
-      padding: 44px 0;
+      padding: 46px 0;
     }
 
     .section-title {
-      font-family: var(--font-serif);
-      font-size: 1.5rem;
-      margin-bottom: 16px;
-      padding-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .skills-heading {
-      color: var(--green);
+      color: #8ab885;
     }
 
     .goals-heading {
-      color: var(--maroon);
+      color: var(--brass);
     }
 
-    /* Filter Buttons */
     .filter-controls {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .filter-btn {
+      font-family: var(--font-mono);
       border: 1px solid var(--border);
       background-color: var(--bg-card);
-      color: var(--text-main);
-      padding: 6px 14px;
+      color: var(--text-muted);
+      padding: 7px 14px;
       border-radius: var(--radius);
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-main);
+      border-color: var(--od-green-bright);
     }
 
     .filter-btn.active {
-      background-color: var(--navy);
-      border-color: var(--navy);
+      background-color: var(--od-green);
+      border-color: var(--od-green-bright);
       color: #ffffff;
     }
 
-    /* Skills Grid */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -240,32 +300,49 @@
       box-shadow: var(--shadow);
     }
 
-    .skill-name {
-      font-weight: 700;
-      font-size: 1rem;
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
       margin-bottom: 4px;
     }
 
+    .skill-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .skill-pct {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--brass);
+    }
+
     .skill-type {
-      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--text-muted);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .bar-bg {
-      height: 7px;
-      background-color: var(--bg-accent-soft);
+      height: 8px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
       border-radius: 999px;
       overflow: hidden;
     }
 
     .bar-fill {
       height: 100%;
-      background-color: var(--green);
+      background: linear-gradient(90deg, var(--od-green), var(--od-green-bright));
       border-radius: 999px;
     }
 
-    /* Goals List */
     .goals-list {
       display: grid;
       gap: 14px;
@@ -274,7 +351,7 @@
     .goal-item {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--maroon);
+      border-left: 4px solid var(--brass);
       border-radius: var(--radius);
       padding: 16px 20px;
       box-shadow: var(--shadow);
@@ -286,7 +363,13 @@
 
     .goal-text {
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .goal-item.completed {
+      border-left-color: var(--od-green-bright);
+      opacity: 0.85;
     }
 
     .goal-item.completed .goal-text {
@@ -295,21 +378,28 @@
     }
 
     .goal-btn {
-      border: 1px solid var(--border);
-      background-color: var(--bg-accent-soft);
-      color: var(--text-main);
-      padding: 6px 12px;
+      font-family: var(--font-mono);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      background-color: var(--brass-soft);
+      color: var(--brass);
+      padding: 7px 14px;
       border-radius: var(--radius);
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       cursor: pointer;
       white-space: nowrap;
     }
 
+    .goal-btn:hover {
+      background-color: rgba(197, 160, 89, 0.24);
+    }
+
     .goal-item.completed .goal-btn {
-      background-color: #e6f4ea;
-      border-color: #b7dfc2;
-      color: var(--green);
+      background-color: rgba(83, 117, 79, 0.22);
+      border-color: var(--od-green-bright);
+      color: #9ad194;
     }
 
     footer {
@@ -317,7 +407,9 @@
       border-top: 1px solid var(--border);
       padding: 24px 0;
       text-align: center;
-      font-size: 0.88rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
     }
 
@@ -338,11 +430,11 @@
 
   <header>
     <div class="container nav-wrap">
-      <a href="#profile" class="brand">Joseph Aberde</a>
+      <a href="#profile" class="brand">Mj Guanco <span>// UNIT-01</span></a>
       <nav aria-label="Primary navigation">
-        <a href="#profile" class="active">Profile</a>
-        <a href="#skills">My Skills</a>
-        <a href="#goals">My Life Goals</a>
+        <a href="#profile" class="active">Dossier</a>
+        <a href="#skills">Capabilities</a>
+        <a href="#goals">Objectives</a>
       </nav>
     </div>
   </header>
@@ -350,41 +442,43 @@
   <main>
     <section class="hero" id="profile">
       <div class="container">
+        <div class="status-tag">Service Record: Active Duty &amp; Continuous Training</div>
+
         <div class="hero-layout">
           <div>
-            <h1>Joseph Aberde</h1>
-            <p class="role-line">Administrative Officer</p>
-            <p class="dept-line">IT Department</p>
+            <h1>Mj Guanco</h1>
+            <p class="role-line">Administrative Officer — Operations &amp; Records</p>
+            <p class="dept-line">IT &amp; Systems Directorate</p>
           </div>
 
           <div class="photo-column">
             <img
               src="profile.jpg"
-              alt="Joseph Aberde profile photo"
+              alt="Mj guanco profile photo"
               class="profile-photo"
               id="profilePhoto"
             />
-            <label for="photoInput" class="photo-upload-label">Change Photo</label>
+            <label for="photoInput" class="photo-upload-label">Update Photo</label>
             <input type="file" id="photoInput" accept="image/*" hidden />
           </div>
         </div>
 
         <div class="bio-box">
-          <p>I am a government employee.</p>
-          <p>I am learning HTML and CSS.</p>
-          <p>I want to build my own portfolio website.</p>
+          <p>Serving in public administration with discipline, accountability, and mission focus.</p>
+          <p>Currently advancing core tactical web skills in HTML and CSS.</p>
+          <p>Building a personal command portfolio to showcase verified technical capabilities.</p>
         </div>
       </div>
     </section>
 
     <section id="skills">
       <div class="container">
-        <h2 class="section-title skills-heading">My Skills</h2>
+        <h2 class="section-title skills-heading">[01] Capabilities &amp; Readiness</h2>
 
         <div class="filter-controls" role="group" aria-label="Filter skills">
-          <button type="button" class="filter-btn active" data-category="all">All</button>
-          <button type="button" class="filter-btn" data-category="office">Office &amp; Computing</button>
-          <button type="button" class="filter-btn" data-category="web">Web Development</button>
+          <button type="button" class="filter-btn active" data-category="all">All Units</button>
+          <button type="button" class="filter-btn" data-category="office">Admin &amp; Computing</button>
+          <button type="button" class="filter-btn" data-category="web">Web Systems</button>
         </div>
 
         <div class="skills-grid" id="skillsGrid"></div>
@@ -393,20 +487,20 @@
 
     <section id="goals">
       <div class="container">
-        <h2 class="section-title goals-heading">My Life Goals</h2>
+        <h2 class="section-title goals-heading">[02] Mission Objectives</h2>
 
         <div class="goals-list">
           <div class="goal-item">
-            <span class="goal-text">I want to learn HTML and CSS.</span>
-            <button type="button" class="goal-btn">In Progress</button>
+            <span class="goal-text">Master foundational HTML and CSS structure with precision.</span>
+            <button type="button" class="goal-btn">Active</button>
           </div>
           <div class="goal-item">
-            <span class="goal-text">I want to improve my skills.</span>
-            <button type="button" class="goal-btn">In Progress</button>
+            <span class="goal-text">Sharpen technical proficiency through daily hands-on execution.</span>
+            <button type="button" class="goal-btn">Active</button>
           </div>
           <div class="goal-item">
-            <span class="goal-text">I want to build a professional portfolio website that shows my abilities in web development.</span>
-            <button type="button" class="goal-btn">In Progress</button>
+            <span class="goal-text">Deploy a sharp, mission-ready portfolio demonstrating web development capability.</span>
+            <button type="button" class="goal-btn">Active</button>
           </div>
         </div>
       </div>
@@ -415,7 +509,7 @@
 
   <footer>
     <div class="container">
-      Joseph Aberde &middot; Administrative Officer, IT Department
+      Mj Guanco &middot; ADMINISTRATIVE OFFICER, IT DIRECTORATE &middot; DISCIPLINE &bull; PRECISION &bull; SERVICE
     </div>
   </footer>
 
@@ -426,14 +520,14 @@
     const profilePhoto = document.getElementById("profilePhoto");
     const photoInput = document.getElementById("photoInput");
 
-    // Clean monogram fallback if profile.jpg is not in the folder yet
     const fallbackAvatar =
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132" viewBox="0 0 132 132">
-          <rect width="132" height="132" fill="#16325b"/>
+        `<svg xmlns="http://www.w3.org/2000/svg" width="134" height="134" viewBox="0 0 134 134">
+          <rect width="134" height="134" fill="#1e2721"/>
+          <circle cx="67" cy="67" r="61" fill="none" stroke="#c5a059" stroke-width="2" stroke-dasharray="6 4"/>
           <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
-                fill="#ffffff" font-family="Georgia, serif" font-size="44" font-weight="bold">JA</text>
+                fill="#c5a059" font-family="Consolas, monospace" font-size="40" font-weight="bold">JA</text>
         </svg>`
       );
 
@@ -452,13 +546,13 @@
     });
 
     // =========================================
-    // 2. SKILLS DATA & CATEGORY FILTER
+    // 2. CAPABILITIES DATA & CATEGORY FILTER
     // =========================================
     const skillsData = [
-      { name: "Microsoft Word", category: "office", label: "Office & Computing", level: 85 },
-      { name: "Microsoft Excel", category: "office", label: "Office & Computing", level: 80 },
-      { name: "Basic Computer Knowledge", category: "office", label: "Office & Computing", level: 85 },
-      { name: "HTML & CSS Fundamentals", category: "web", label: "Web Development", level: 45 }
+      { name: "Microsoft Word", category: "office", label: "Admin & Computing", level: 85 },
+      { name: "Microsoft Excel", category: "office", label: "Admin & Computing", level: 80 },
+      { name: "Computer Systems Operations", category: "office", label: "Admin & Computing", level: 85 },
+      { name: "HTML & CSS Fundamentals", category: "web", label: "Web Systems", level: 45 }
     ];
 
     const skillsGrid = document.getElementById("skillsGrid");
@@ -474,7 +568,10 @@
         const card = document.createElement("article");
         card.className = "skill-card";
         card.innerHTML = `
-          <div class="skill-name">${skill.name}</div>
+          <div class="skill-top">
+            <div class="skill-name">${skill.name}</div>
+            <div class="skill-pct">${skill.level}%</div>
+          </div>
           <div class="skill-type">${skill.label}</div>
           <div class="bar-bg">
             <div class="bar-fill" style="width: ${skill.level}%;"></div>
@@ -495,13 +592,13 @@
     });
 
     // =========================================
-    // 3. GOAL STATUS TOGGLE
+    // 3. MISSION OBJECTIVE STATUS TOGGLE
     // =========================================
     document.querySelectorAll(".goal-btn").forEach((button) => {
       button.addEventListener("click", () => {
         const item = button.closest(".goal-item");
         const done = item.classList.toggle("completed");
-        button.textContent = done ? "Achieved" : "In Progress";
+        button.textContent = done ? "Accomplished" : "Active";
       });
     });
 
